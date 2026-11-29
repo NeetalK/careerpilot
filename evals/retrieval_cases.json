@@ -1,0 +1,10 @@
+[
+  {"question": "Which skills are required for the Nordic Labs job?", "expected_contains": "Python, FastAPI, PostgreSQL and Docker"},
+  {"question": "How much vacation time does the company give?", "expected_contains": "25 days of holiday"},
+  {"question": "Where is the office and how many days on site?", "expected_contains": "three days in the office"},
+  {"question": "Sutra Computers", "expected_contains": "Sutra Computers"},
+  {"question": "Which company did I work for before Dentsu?", "expected_contains": "Elixia"},
+  {"question": "Where did I study?", "expected_contains": "Sathaye"},
+  {"question": "What is the best pizza recipe?", "expected_contains": null},
+  {"question": "Who won the football world cup?", "expected_contains": null}
+]
