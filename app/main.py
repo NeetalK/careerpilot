@@ -10,6 +10,9 @@ from app.ingest import ingest_document, list_documents
 from app.rag import answer_question
 from app.schemas import DocumentRequest, ExtractRequest, QuestionRequest
 
+from app.agent import run_agent
+from app.schemas import AgentRequest
+
 
 from app import llm
 
@@ -61,3 +64,8 @@ async def documents():
 @app.post("/rag/ask")
 async def rag_ask(req: QuestionRequest):
     return await answer_question(req.question, req.document)
+
+
+@app.post("/agent")
+async def agent_endpoint(req: AgentRequest):
+    return await run_agent(req.message)

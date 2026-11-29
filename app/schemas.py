@@ -29,3 +29,6 @@ class DocumentRequest(BaseModel):
 class QuestionRequest(BaseModel):
     question: str = Field(min_length=3, max_length=1000)
     document: str | None = Field(default=None, max_length=200)   # search only this document
+
+class AgentRequest(BaseModel):
+    message: str = Field(min_length=3, max_length=1000)
