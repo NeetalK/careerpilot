@@ -6,7 +6,7 @@ from pydantic import BaseModel,Field
 from app.extract import ExtractionError, extract_job
 from app.schemas import ExtractRequest
 
-from app.ingest import ingest_document
+from app.ingest import ingest_document, list_documents
 from app.rag import answer_question
 from app.schemas import DocumentRequest, ExtractRequest, QuestionRequest
 
@@ -53,11 +53,11 @@ async def extract(req: ExtractRequest):
         raise HTTPException(status_code=502, detail=str(error))
 
 
-@app.post("/documents")
-async def add_document(req: DocumentRequest):
-    return await ingest_document(req.title, req.text, req.source)
+@app.get("/documents")
+async def documents():
+    return await list_documents()
 
 
 @app.post("/rag/ask")
 async def rag_ask(req: QuestionRequest):
-    return await answer_question(req.question)
+    return await answer_question(req.question, req.document)

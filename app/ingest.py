@@ -34,3 +34,17 @@ async def ingest_document(title: str, text: str, source: str | None = None) -> d
     vectors = await embed(chunks, "search_document")          # async: talks to Ollama
     document_id = await asyncio.to_thread(_save, title, source, chunks, vectors)   # blocking DB work
     return {"document_id": document_id, "title": title, "chunks": len(chunks)}
+
+
+def _list() -> list[dict]:
+    with connect() as conn:
+        rows = conn.execute(
+            "SELECT d.id, d.title, d.source, count(c.id) "
+            "FROM documents d LEFT JOIN chunks c ON c.document_id = d.id "
+            "GROUP BY d.id ORDER BY d.id"
+        ).fetchall()
+    return [{"id": r[0], "title": r[1], "source": r[2], "chunks": r[3]} for r in rows]
+
+
+async def list_documents() -> list[dict]:
+    return await asyncio.to_thread(_list)
